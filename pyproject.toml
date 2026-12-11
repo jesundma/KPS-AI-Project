@@ -9,6 +9,12 @@ authors = [
 requires-python = ">=3.14"
 dependencies = []
 
+[dependency-groups]
+dev = [
+    "coverage>=7.6",
+    "pytest>=8.0",
+]
+
 [project.scripts]
 kps-ai-project = "kps_ai_project:main"
 
