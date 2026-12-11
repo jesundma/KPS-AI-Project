@@ -12,11 +12,22 @@ dependencies = []
 [dependency-groups]
 dev = [
     "coverage>=7.6",
+    "pylint>=4.2.0",
     "pytest>=8.0",
+    "robotcode[analyze,repl,runner]>=2.8.0",
 ]
 
 [project.scripts]
 kps-ai-project = "kps_ai_project:main"
+
+[tool.pylint.main]
+fail-under = 10.0
+jobs = 1
+persistent = true
+py-version = "3.14"
+
+[tool.pylint.format]
+max-line-length = 100
 
 [build-system]
 requires = ["uv_build>=0.13.14,<0.14.0"]
