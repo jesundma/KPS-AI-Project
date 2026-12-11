@@ -1,3 +1,3 @@
-#KPS-AI-Project
+# KPS-AI-Project
 
-https://github.com/jesundma/KPS-AI-Project/actions/workflows/main.yml/badge.svg
+[![CI](https://github.com/jesundma/KPS-AI-Project/actions/workflows/main.yml/badge.svg)](https://github.com/jesundma/KPS-AI-Project/actions/workflows/main.yml)
