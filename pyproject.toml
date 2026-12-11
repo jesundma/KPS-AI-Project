@@ -12,6 +12,7 @@ dependencies = []
 [dependency-groups]
 dev = [
     "coverage>=7.6",
+    "pre-commit>=4.7.0",
     "pylint>=4.2.0",
     "pytest>=8.0",
     "robotcode[analyze,repl,runner]>=2.8.0",
