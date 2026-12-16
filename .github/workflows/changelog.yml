@@ -1,0 +1,40 @@
+name: Update changelog
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  update-changelog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Check that the tag points to main
+        run: |
+          if [ "$(git rev-parse "${GITHUB_SHA}^{commit}")" != "$(git rev-parse HEAD)" ]; then
+            echo "::error::The release tag must point to the current main commit."
+            exit 1
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Update changelog
+        run: python scripts/update_changelog.py "$GITHUB_REF_NAME"
+
+      - name: Commit and push changelog
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add CHANGELOG.md
+          git commit -m "Update changelog for ${GITHUB_REF_NAME}"
+          git push origin HEAD:main
