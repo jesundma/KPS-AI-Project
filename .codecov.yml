@@ -1,0 +1,49 @@
+codecov:
+  require_ci_to_pass: false
+
+coverage:
+  precision: 2
+  round: down
+  range: "70...100"
+
+parsers:
+  gcov:
+    branch: true
+
+comment:
+  layout: "reach, diff, flags, files, footer"
+  behavior: default
+  require_changes: false
+  require_base: false
+  require_head: true
+  show_carryforward_flags: false
+
+ignore:
+  - "tests"
+  - "**/test_*.py"
+  - "**/__pycache__"
+
+flags:
+  unittests:
+    carryforward: true
+    paths:
+      - src/
+
+status:
+  project:
+    default:
+      target: 70
+      threshold: 5%
+      base: auto
+  patch:
+    default:
+      target: 70
+      threshold: 5%
+  changes:
+    default:
+      enabled: true
+      target: 70
+      threshold: 5%
+
+suggest:
+  require_changes: false
