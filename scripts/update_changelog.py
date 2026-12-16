@@ -30,7 +30,10 @@ def update_changelog(tag: str) -> None:
         raise ValueError("No unpublished changes found in CHANGELOG.md.")
 
     date = datetime.now(timezone.utc).date().isoformat()
-    released = f"\n\n## {version} - {date}\n\n{notes}\n\n"
+    released = (
+        "\n\n### Ominaisuudet\n\n### Muutokset\n\n### Laadunvarmistus"
+        f"\n\n## {version} - {date}\n\n{notes}\n\n"
+    )
     changelog.write_text(text[:start] + released + text[end:].lstrip("\n"), encoding="utf-8")
 
 

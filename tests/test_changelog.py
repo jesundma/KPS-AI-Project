@@ -8,6 +8,10 @@ import pytest
 
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "update_changelog.py"
+PENDING_TEMPLATE = (
+    "## Julkaisemattomat\n\n"
+    "### Ominaisuudet\n\n### Muutokset\n\n### Laadunvarmistus\n\n"
+)
 
 
 def run_update(tmp_path, tag, notes, version="0.2.0"):
@@ -28,16 +32,22 @@ def run_update(tmp_path, tag, notes, version="0.2.0"):
 
 
 def test_release_moves_notes_and_preserves_previous_versions(tmp_path):
-    """The pending section becomes empty and older releases remain intact."""
+    """Release notes move to the version while a fresh template remains."""
     result, output = run_update(
         tmp_path,
         "v0.2.0",
-        "# Muutosloki\n\n## Julkaisemattomat\n\n- Uusi ominaisuus\n\n"
+        "# Muutosloki\n\n## Julkaisemattomat\n\n"
+        "### Ominaisuudet\n\n- Uusi ominaisuus\n\n"
+        "### Muutokset\n\n- Korjaus\n\n### Laadunvarmistus\n\n- Testi\n\n"
         "## 0.1.0 - 2026-01-01\n\n- Aiempi muutos\n",
     )
     assert result.returncode == 0, result.stderr
-    assert output.startswith("# Muutosloki\n\n## Julkaisemattomat\n\n## 0.2.0 - ")
-    assert "\n\n- Uusi ominaisuus\n\n## 0.1.0 - 2026-01-01\n\n- Aiempi muutos\n" in output
+    assert output.startswith(f"# Muutosloki\n\n{PENDING_TEMPLATE}## 0.2.0 - ")
+    assert (
+        "\n\n### Ominaisuudet\n\n- Uusi ominaisuus\n\n### Muutokset\n\n"
+        "- Korjaus\n\n### Laadunvarmistus\n\n- Testi\n\n"
+        "## 0.1.0 - 2026-01-01\n\n- Aiempi muutos\n"
+    ) in output
 
 
 def test_first_release_handles_heading_mentioned_in_prose(tmp_path):
@@ -47,7 +57,7 @@ def test_first_release_handles_heading_mentioned_in_prose(tmp_path):
         "## Julkaisemattomat\n\n- Ensimmäinen muutos\n"
     )
     assert result.returncode == 0, result.stderr
-    assert "Kirjaa ## Julkaisemattomat tähän.\n\n## Julkaisemattomat\n\n## 0.2.0 - " in output
+    assert f"Kirjaa ## Julkaisemattomat tähän.\n\n{PENDING_TEMPLATE}## 0.2.0 - " in output
     assert output.endswith("\n\n- Ensimmäinen muutos\n\n")
 
 
@@ -56,6 +66,7 @@ def test_first_release_handles_heading_mentioned_in_prose(tmp_path):
     [
         ("v0.3.0", "## Julkaisemattomat\n\n- Muutos\n", "does not match"),
         ("v0.2.0", "## Julkaisemattomat\n\n### Lisätty\n", "No unpublished changes"),
+        ("v0.2.0", PENDING_TEMPLATE, "No unpublished changes"),
         ("v0.2.0", "## Muu\n\n- Muutos\n", "exactly one"),
         (
             "v0.2.0",

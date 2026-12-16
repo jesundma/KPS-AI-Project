@@ -6,7 +6,9 @@
 
 ## Muutosloki ja julkaisu
 
-Kirjaa muutokset käsin [muutoslokin](CHANGELOG.md) `Julkaisemattomat`-osioon.
+Kirjaa muutokset käsin [muutoslokin](CHANGELOG.md) `Julkaisemattomat`-osion
+`Ominaisuudet`, `Muutokset` ja `Laadunvarmistus` -otsikoiden alle. Otsikot
+lisätään automaattisesti uudelleen jokaisen julkaisun jälkeen.
 Päivitä `pyproject.toml`-tiedoston versio ja vie muutokset `main`-haaraan.
 Luo ja puske sen jälkeen samaan versioon viittaava tagi, esimerkiksi:
 
